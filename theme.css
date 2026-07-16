@@ -1,0 +1,405 @@
+@font-face {
+  font-family: "IBM Plex Sans KR";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-kr-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2212;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans KR";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-kr-korean-400-normal.woff2") format("woff2");
+  unicode-range: U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans KR";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-kr-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2212;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans KR";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-kr-korean-600-normal.woff2") format("woff2");
+  unicode-range: U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+/* ============================================================
+   COSMOS — Astronomer's HUD, Deep-space Dark (다크 전용)
+   지표 → 대기권 → 궤도 → 심우주로 상승하는 서사.
+   Hadal(심해 하강)의 자매 — 같은 토큰 철학, 반대 방향.
+   별빛 골드 + 성운 보라/핑크 + 냉광 블루의 허블 팔레트.
+   ============================================================ */
+:root {
+  /* 배경 = 지표→심우주 램프 (대기 산란이 사라지고 진공의 흑보라만 남음) */
+  --cm-bg-horizon-hi: #2A2752; /* 지평선 상단 대기광 — 그라데이션 최상단 */
+  --cm-bg-atmos:      #1C1A3C; /* 대기권 ~100km(Kármán) — 상단 헤더(절제) */
+  --cm-bg-orbit:      #14122E; /* 저궤도 — 사이드바/패널 */
+  --cm-bg-deepspace:  #0E0C20; /* 심우주 진입 — 코드/테이블 */
+  --cm-bg-void:       #0B0A18; /* 진공 — 에디터 본문 */
+  --cm-bg-cosmos:     #07060F; /* 우주 흑보라 — 앱 베이스 */
+
+  /* 발광 액센트 — 별빛 / 성운 */
+  --cm-star-gold:        #FFCB6B; /* 주 액센트 — 별빛(링크/활성/커서) */
+  --cm-star-gold-bright: #FFE3A8; /* hover/강조 */
+  --cm-nebula-violet:    #A98BFF; /* 보조 — 헤딩/태그(큰 텍스트) */
+  --cm-nebula-pink:      #FF6FB5; /* 희소/선택 틴트(성운) */
+  --cm-ice:              #8AD6FF; /* 냉광 — info/보조 */
+  --cm-plasma-green:     #6EE7A8; /* 성공(플라스마) */
+  --cm-flare-red:        #FF5C5C; /* error(태양 플레어) */
+
+  /* HUD 계기 (관측소 인공 계기등 — 자연 성운 스펙트럼 밖) */
+  --cm-hud-amber:        #FF9F45; /* 주의/경고 텍스트 */
+  --cm-hud-amber-border: #E07B16; /* 경고 패널 보더 */
+
+  /* 텍스트 (순백 금지 — 할레이션 방지, 보라빛 별빛 화이트) */
+  --cm-text:        #EAE6FF; /* 본문 ~14:1 */
+  --cm-text-muted:  #A6A0C8; /* 보조 ~6–7:1 */
+  --cm-text-faint:  #6F6A92; /* 비활성/주석 */
+
+  /* 효과 토큰 */
+  --cm-glow-blur:   6px;
+  --cm-glow-spread: 0px;
+  --cm-radius:      6px;
+}
+
+.theme-dark {
+  /* 1) 색상 베이스 램프 재정의 → semantic 변수가 전부 이걸 참조하므로 파급 최대 */
+  --color-base-00: var(--cm-bg-cosmos);    /* 최저 베이스 */
+  --color-base-10: var(--cm-bg-deepspace); /* background-primary-alt(코드/테이블) */
+  --color-base-20: var(--cm-bg-orbit);     /* background-secondary(사이드바/탭/상태바) */
+  --color-base-100: var(--cm-text);        /* text-normal */
+  --color-base-70: var(--cm-text-muted);   /* text-muted */
+  --color-base-50: var(--cm-text-faint);   /* text-faint */
+
+  /* 2) 배경 (직접 고정) */
+  --background-primary:   var(--cm-bg-void);
+  --background-secondary: var(--cm-bg-orbit);
+
+  /* 3) 액센트 = HSL 3개만 재정의하면 전 UI 전파 (#FFCB6B = hsl(39,100%,71%)) */
+  --accent-h: 39;
+  --accent-s: 100%;
+  --accent-l: 71%;
+
+  /* 4) callout/semantic 색 (Obsidian이 --color-* 를 callout에 직결) */
+  --color-cyan:   var(--cm-ice);          /* info/tip */
+  --color-blue:   var(--cm-ice);          /* note(blue 계열) */
+  --color-green:  var(--cm-plasma-green); /* success */
+  --color-orange: var(--cm-hud-amber);    /* warning/question — HUD 앰버 */
+  --color-yellow: var(--cm-star-gold);    /* important */
+  --color-red:    var(--cm-flare-red);    /* error/bug/fail */
+  --color-purple: var(--cm-nebula-violet);/* example */
+  --color-pink:   var(--cm-nebula-pink);  /* 희소 */
+
+  /* 5) 기타 */
+  --link-color: var(--cm-star-gold);
+  --link-color-hover: var(--cm-star-gold-bright);
+  --link-unresolved-color: var(--cm-nebula-violet);
+  --caret-color: var(--cm-star-gold-bright);
+  --checkbox-color: var(--cm-plasma-green);
+  --checkbox-color-hover: var(--cm-plasma-green);
+  --checkbox-border-color-hover: var(--cm-star-gold);
+  --tag-color: var(--cm-nebula-violet);
+  --tag-color-hover: var(--cm-nebula-pink);
+  --tag-background: color-mix(in srgb, var(--cm-nebula-violet) 12%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--cm-nebula-pink) 16%, transparent);
+  --tag-border-color: color-mix(in srgb, var(--cm-nebula-violet) 55%, transparent);
+  --tag-border-color-hover: color-mix(in srgb, var(--cm-nebula-pink) 72%, transparent);
+  --tag-border-width: 1px;
+  --text-selection: color-mix(in srgb, var(--cm-nebula-pink) 22%, transparent);
+  --background-modifier-border: color-mix(in srgb, var(--cm-nebula-violet) 16%, transparent);
+  --font-text-theme: "IBM Plex Sans KR";
+  --font-interface-theme: "IBM Plex Sans KR";
+  --font-monospace-theme: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --heading-formatting: var(--cm-text-faint);
+  --h1-color: var(--cm-text);
+  --h2-color: var(--cm-nebula-violet);
+}
+
+/* 본문 배경 = 지표에서 위를 올려다본 하늘 (대기광 → 진공 흑보라) */
+.markdown-source-view {
+  background: linear-gradient(
+    to bottom,
+    var(--cm-bg-horizon-hi) 0%,
+    var(--cm-bg-atmos) 12%,
+    var(--cm-bg-void) 50%,
+    var(--cm-bg-cosmos) 100%
+  );
+}
+
+.workspace-split.mod-root,
+.markdown-source-view.mod-cm6 {
+  position: relative;
+}
+
+.markdown-source-view.mod-cm6 {
+  overflow: hidden;
+}
+
+.markdown-source-view.mod-cm6 .cm-editor {
+  position: relative;
+  z-index: 1;
+}
+
+.mod-root .workspace-tabs .workspace-leaf {
+  z-index: 1;
+}
+
+/* ::before = 먼 성운 광채 (정적, 절제) — 보라/골드 두 덩어리 */
+.workspace-split.mod-root::before,
+.markdown-source-view.mod-cm6::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background:
+    radial-gradient(60% 45% at 82% 14%, color-mix(in srgb, var(--cm-nebula-violet) 22%, transparent) 0%, transparent 70%),
+    radial-gradient(48% 40% at 12% 88%, color-mix(in srgb, var(--cm-star-gold) 12%, transparent) 0%, transparent 72%),
+    radial-gradient(40% 30% at 60% 60%, color-mix(in srgb, var(--cm-nebula-pink) 8%, transparent) 0%, transparent 75%);
+}
+
+/* ::after = 정적 스타필드 + 우주 비네트 (애니 없음 — 단순 페인트) */
+.workspace-split.mod-root::after,
+.markdown-source-view.mod-cm6::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    /* 밝은 별 (골드/화이트, 약간 큼) */
+    radial-gradient(1.4px 1.4px at 18% 22%, rgba(255,227,168,0.95), transparent),
+    radial-gradient(1.6px 1.6px at 73% 16%, rgba(255,255,255,0.92), transparent),
+    radial-gradient(1.5px 1.5px at 41% 64%, rgba(255,203,107,0.85), transparent),
+    radial-gradient(1.4px 1.4px at 88% 71%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1.5px 1.5px at 9% 79%, rgba(138,214,255,0.8), transparent),
+    radial-gradient(1.4px 1.4px at 61% 33%, rgba(255,255,255,0.85), transparent),
+    /* 중간 별 (화이트, 작음) */
+    radial-gradient(1px 1px at 30% 12%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 52% 9%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 67% 48%, rgba(255,255,255,0.75), transparent),
+    radial-gradient(1px 1px at 24% 41%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 81% 28%, rgba(255,255,255,0.72), transparent),
+    radial-gradient(1px 1px at 13% 57%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 47% 84%, rgba(255,255,255,0.68), transparent),
+    radial-gradient(1px 1px at 92% 53%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 36% 27%, rgba(255,255,255,0.66), transparent),
+    radial-gradient(1px 1px at 58% 72%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 77% 88%, rgba(255,255,255,0.66), transparent),
+    radial-gradient(1px 1px at 5% 33%, rgba(255,255,255,0.64), transparent),
+    /* 먼 별 (희미한 먼지) */
+    radial-gradient(1px 1px at 21% 70%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 64% 19%, rgba(255,255,255,0.38), transparent),
+    radial-gradient(1px 1px at 45% 52%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 86% 38%, rgba(255,255,255,0.36), transparent),
+    radial-gradient(1px 1px at 33% 91%, rgba(255,255,255,0.38), transparent),
+    radial-gradient(1px 1px at 70% 62%, rgba(255,255,255,0.36), transparent),
+    radial-gradient(1px 1px at 15% 16%, rgba(255,255,255,0.34), transparent),
+    radial-gradient(1px 1px at 95% 80%, rgba(255,255,255,0.36), transparent),
+    /* 우주 비네트 (가장자리·하단 진공으로 빨려듦) */
+    radial-gradient(ellipse at center, transparent 44%, color-mix(in srgb, var(--cm-bg-cosmos) 60%, transparent) 100%),
+    radial-gradient(ellipse at bottom, color-mix(in srgb, var(--cm-bg-cosmos) 76%, transparent) 0%, transparent 56%);
+  background-repeat: no-repeat;
+}
+
+/* 내부 링크 = 별빛 글로우 */
+.metadata-property-value .internal-link,
+.markdown-rendered .internal-link,
+.cm-s-obsidian span.cm-hmd-internal-link {
+  text-shadow: 0 0 5px color-mix(in srgb, var(--cm-star-gold) 42%, transparent);
+}
+
+@media (hover: hover) {
+  .metadata-property-value .internal-link:hover,
+  .markdown-rendered .internal-link:hover,
+  .cm-s-obsidian span.cm-hmd-internal-link:hover {
+    text-shadow: 0 0 8px color-mix(in srgb, var(--cm-star-gold-bright) 60%, transparent);
+  }
+}
+
+.cm-s-obsidian .cm-cursor,
+.cm-s-obsidian .cm-dropCursor {
+  box-shadow: 0 0 6px color-mix(in srgb, var(--cm-star-gold-bright) 70%, transparent);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.cm-active {
+  box-shadow: inset 2px 0 0 var(--cm-star-gold);
+}
+
+input[type=checkbox]:checked,
+.task-list-item-checkbox:checked {
+  box-shadow: 0 0 7px color-mix(in srgb, var(--cm-plasma-green) 66%, transparent);
+}
+
+a.tag,
+.cm-hashtag {
+  box-shadow: 0 0 5px color-mix(in srgb, var(--cm-nebula-violet) 34%, transparent);
+}
+
+/* 헤딩 — 성운 보라 강조(H2), 별빛 화이트(H1) */
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  text-shadow: 0 0 7px color-mix(in srgb, var(--cm-nebula-violet) 30%, transparent);
+}
+
+.workspace-ribbon {
+  --ribbon-width: 48px;
+  --ribbon-padding: 8px 5px;
+  --icon-color: var(--cm-text-muted);
+  --icon-color-hover: var(--cm-star-gold);
+  --icon-color-active: var(--cm-star-gold);
+  --icon-color-focused: var(--cm-star-gold);
+  background-color: color-mix(in srgb, var(--cm-bg-orbit) 80%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--cm-nebula-violet) 38%, transparent);
+  box-shadow:
+    inset -1px 0 0 color-mix(in srgb, var(--cm-star-gold) 14%, transparent),
+    inset 12px 0 20px color-mix(in srgb, var(--cm-bg-cosmos) 64%, transparent);
+  padding: var(--ribbon-padding);
+}
+
+.workspace-ribbon.mod-left {
+  background-color: color-mix(in srgb, var(--cm-bg-orbit) 80%, transparent);
+}
+
+.workspace-ribbon .side-dock-ribbon-action,
+.workspace-ribbon .clickable-icon {
+  color: var(--cm-text-muted);
+  border-radius: var(--cm-radius);
+}
+
+.workspace-ribbon .clickable-icon.side-dock-ribbon-action .svg-icon,
+.workspace-ribbon .clickable-icon .svg-icon {
+  --icon-size: 21px;
+  color: currentColor;
+}
+
+@media (hover: hover) {
+  .workspace-ribbon .side-dock-ribbon-action:hover,
+  .workspace-ribbon .clickable-icon:hover {
+    color: var(--cm-star-gold);
+    background-color: color-mix(in srgb, var(--cm-star-gold) 10%, transparent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--cm-star-gold) 30%, transparent);
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--cm-star-gold) 45%, transparent));
+  }
+}
+
+.workspace-ribbon .side-dock-ribbon-action:active,
+.workspace-ribbon .clickable-icon:active,
+.workspace-ribbon .clickable-icon.is-active,
+.workspace-ribbon .clickable-icon.has-active-menu {
+  color: var(--cm-star-gold);
+  background-color: color-mix(in srgb, var(--cm-star-gold) 14%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--cm-star-gold) 34%, transparent),
+    0 0 12px color-mix(in srgb, var(--cm-star-gold) 38%, transparent);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cm-star-gold) 55%, transparent));
+}
+
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-source-view.mod-cm6 .cm-line,
+.markdown-preview-view,
+.markdown-rendered {
+  font-family: var(--font-text) !important;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock,
+.markdown-source-view.mod-cm6 .cm-inline-code,
+.markdown-rendered code,
+.markdown-rendered pre {
+  font-family: var(--font-monospace) !important;
+}
+
+/* ============================================================
+   GRAPH VIEW — 별자리 성도 (Constellation Star Map)
+   ------------------------------------------------------------
+   노트=별(골드), 태그=성운(보라), 링크=별자리선, 미해결=먼 먼지.
+   캔버스 그래프는 .graph-view.color-* 의 computed `color`를 읽는다.
+   변수 재정의로 대부분 제어 + color-fill-1..6 깊이 분기 직접 오버라이드.
+   ============================================================ */
+.theme-dark {
+  --graph-node:            var(--cm-star-gold-bright);
+  --graph-node-focused:    color-mix(in srgb, var(--cm-star-gold-bright) 50%, white);
+  --graph-node-tag:        var(--cm-nebula-violet);
+  --graph-node-attachment: var(--cm-text-muted);
+  --graph-node-unresolved: var(--cm-text-faint);
+  --graph-line:            color-mix(in srgb, var(--cm-star-gold) 26%, transparent);
+  --graph-text:            var(--cm-text-muted);
+}
+
+.graph-view.color-fill {
+  color: var(--cm-star-gold-bright);
+}
+.graph-view.color-fill-focused {
+  color: color-mix(in srgb, var(--cm-star-gold-bright) 50%, white);
+}
+.graph-view.color-fill-tag {
+  color: var(--cm-nebula-violet);
+}
+.graph-view.color-fill-attachment {
+  color: var(--cm-text-muted);
+}
+.graph-view.color-fill-unresolved {
+  color: var(--cm-text-faint);
+}
+
+.graph-view.color-fill-1 { color: var(--cm-star-gold-bright); }
+.graph-view.color-fill-2 { color: var(--cm-star-gold); }
+.graph-view.color-fill-3 { color: color-mix(in srgb, var(--cm-star-gold) 64%, var(--cm-nebula-violet)); }
+.graph-view.color-fill-4 { color: var(--cm-nebula-violet); }
+.graph-view.color-fill-5 { color: color-mix(in srgb, var(--cm-nebula-violet) 64%, var(--cm-bg-orbit)); }
+.graph-view.color-fill-6 { color: var(--cm-text-faint); }
+
+.graph-view.color-circle {
+  color: color-mix(in srgb, var(--cm-star-gold-bright) 80%, transparent);
+}
+
+.graph-view.color-line {
+  color: color-mix(in srgb, var(--cm-star-gold) 26%, transparent);
+}
+.graph-view.color-text {
+  color: var(--cm-text-muted);
+}
+.graph-view.color-arrow {
+  color: var(--cm-text-muted);
+}
+
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--cm-star-gold-bright);
+}
+
+.workspace-leaf-content[data-type="graph"] .view-content,
+.workspace-leaf-content[data-type="localgraph"] .view-content,
+.workspace-leaf-content[data-type="graph"] .graph-view,
+.workspace-leaf-content[data-type="localgraph"] .graph-view {
+  background-color: var(--cm-bg-cosmos);
+}
